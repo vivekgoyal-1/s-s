@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────────── Tokens ───────────────────────────── */
+:root {
+  --ivory: #f7efdf;
+  --pearl: #fcf8f0;
+  --gold: #c9a24b;
+  --gold-light: #e6cf94;
+  --gold-pale: #f3e7c2;
+  --gold-deep: #a67c2e;
+  --amber: #e9a85a;
+  --maroon: #6e241d;
+  --maroon-deep: #4a1411;
+  --peacock: #1c5c58;
+  --ink: #3a2a1c;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ───────────────────────────── Base ───────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--ivory);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "liga" 1, "calt" 1;
+  }
+  ::selection {
+    background: rgba(201, 162, 75, 0.28);
+    color: var(--maroon-deep);
+  }
+  /* Refined gold scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #efe4cf;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#d8bc78, #a67c2e);
+    border-radius: 999px;
+    border: 2px solid #efe4cf;
+  }
+}
+
+/* ───────────────────────────── Utilities ───────────────────────────── */
+@layer utilities {
+  /* Liquid-gold foil text */
+  .text-gold-foil {
+    background-image: linear-gradient(
+      105deg,
+      #8a6322 0%,
+      #c9a24b 18%,
+      #f3e7c2 36%,
+      #e6cf94 50%,
+      #f3e7c2 64%,
+      #c9a24b 82%,
+      #8a6322 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gold-foil-anim {
+    animation: shimmer 9s linear infinite;
+  }
+
+  .foil-line {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgba(201, 162, 75, 0.15) 8%,
+      #c9a24b 30%,
+      #f3e7c2 50%,
+      #c9a24b 70%,
+      rgba(201, 162, 75, 0.15) 92%,
+      transparent
+    );
+  }
+
+  /* Frosted ivory card */
+  .glass-ivory {
+    background: linear-gradient(
+      160deg,
+      rgba(253, 250, 243, 0.92),
+      rgba(247, 239, 223, 0.82)
+    );
+    backdrop-filter: blur(10px) saturate(1.05);
+    -webkit-backdrop-filter: blur(10px) saturate(1.05);
+  }
+  .glass-night {
+    background: linear-gradient(
+      160deg,
+      rgba(42, 18, 15, 0.55),
+      rgba(26, 9, 7, 0.7)
+    );
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  }
+
+  .hairline-gold {
+    border: 1px solid rgba(201, 162, 75, 0.42);
+  }
+
+  .eyebrow {
+    font-family: var(--font-marcellus), serif;
+    text-transform: uppercase;
+    letter-spacing: 0.34em;
+    font-size: 0.72rem;
+  }
+
+  .text-shadow-luxe {
+    text-shadow: 0 1px 0 rgba(255, 248, 232, 0.5),
+      0 18px 50px rgba(74, 20, 17, 0.18);
+  }
+  .text-shadow-night {
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6), 0 0 50px rgba(233, 168, 90, 0.25);
+  }
+
+  /* Paper-grain overlay */
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  /* Edge fades for cinematic framing */
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  }
+
+  .perspective-1000 {
+    perspective: 1400px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .drag-none {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  /* Vignette */
+  .vignette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      120% 100% at 50% 35%,
+      transparent 55%,
+      rgba(26, 9, 7, 0.35) 100%
+    );
+  }
+}
+
+/* When the gate is sealed, lock the page */
+html.gate-locked,
+html.gate-locked body {
+  overflow: hidden;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

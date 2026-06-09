@@ -67,7 +67,7 @@ export const timeline: WeddingDay[] = [
     date: "21 June 2026",
     weekday: "Sunday",
     label: "The Overture",
-    venue: { name: "Shayrana Banquet", sub: "Crowne Plaza", city: "Bhiwani" },
+    venue: { name: "Shayrana Banquet", sub: "Crown Plaza", city: "Bhiwani" },
     events: [
       {
         time: "6:00 PM",
@@ -163,11 +163,11 @@ export const venues: Venue[] = [
   {
     id: "shayrana",
     name: "Shayrana Banquet",
-    sub: "Crowne Plaza",
+    sub: "Crown Plaza",
     city: "Bhiwani, Haryana",
     date: "21 June 2026",
     hosting: "God & Tika · Sangeet",
-    mapQuery: "Crowne Plaza Bhiwani Haryana",
+    mapQuery: "Crown Plaza Bhiwani Haryana",
   },
   {
     id: "rtc-palace",

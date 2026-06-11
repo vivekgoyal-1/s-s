@@ -105,14 +105,20 @@ export function Gate() {
 
             {/* Touch cue */}
             <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: phase === "ready" ? 1 : 0 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{
+                opacity: phase === "ready" ? 1 : 0,
+                y: phase === "ready" ? 0 : 10,
+              }}
               transition={{ duration: 1 }}
-              className="mt-4 flex items-center gap-2 text-champagne-light/80"
+              className="relative mt-5 inline-flex items-center gap-3 rounded-full border border-champagne/60 bg-night/65 px-9 py-4 backdrop-blur-sm"
             >
-              <Sparkle className="h-3 w-3 animate-pulseGlow" />
-              <span className="eyebrow">Touch to enter</span>
-              <Sparkle className="h-3 w-3 animate-pulseGlow" />
+              <span className="absolute inset-0 animate-pulseGlow rounded-full shadow-glow" />
+              <Sparkle className="h-4 w-4 animate-pulseGlow text-amber-glow" />
+              <span className="relative font-serif text-sm uppercase tracking-[0.3em] text-champagne-light">
+                Touch to enter
+              </span>
+              <Sparkle className="h-4 w-4 animate-pulseGlow text-amber-glow" />
             </motion.span>
           </motion.button>
 

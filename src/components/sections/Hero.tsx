@@ -97,10 +97,20 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: entered ? 1 : 0 }}
         transition={{ delay: 1.6, duration: 1 }}
-        className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-champagne-light/80"
-        aria-label="Begin the story"
+        className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-champagne-light"
+        aria-label="Scroll down to begin the story"
       >
-        <span className="eyebrow text-[0.6rem]">Begin the story</span>
+        <span className="font-serif text-[0.8rem] uppercase tracking-[0.3em] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          Scroll to begin the story
+        </span>
+        <motion.span
+          animate={{ y: [0, 7, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          className="flex flex-col items-center -space-y-2 text-amber-glow"
+        >
+          <ChevronDown className="h-5 w-5" />
+          <ChevronDown className="h-5 w-5 opacity-45" />
+        </motion.span>
         <span className="relative flex h-9 w-[1px] justify-center overflow-hidden bg-champagne/30">
           <motion.span
             className="absolute top-0 h-3 w-full bg-champagne-light"
@@ -113,5 +123,23 @@ export function Hero() {
       {/* lower letterbox into the next chapter */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-24 bg-gradient-to-t from-ivory/0 to-transparent" />
     </section>
+  );
+}
+
+/** Downward chevron for the scroll cue. */
+function ChevronDown({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M5 9l7 7 7-7" />
+    </svg>
   );
 }

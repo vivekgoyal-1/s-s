@@ -77,6 +77,63 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
     else lenis.stop();
   }, [entered]);
 
+  /* Recurring "peek" once the gates have opened — every few seconds the page
+     dips down to reveal a sliver of the next chapter and settles back in one
+     continuous sine-wave motion, hinting that the story continues below.
+     Stops for good the moment the guest scrolls on their own. */
+  useEffect(() => {
+    if (!entered) return;
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+
+    const PEEK_PX = 170;
+    const PEEK_MS = 2600;
+    const REST_MS = 3000;
+
+    let cancelled = false;
+    let raf = 0;
+    let timer = 0;
+
+    const cancel = () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("touchstart", cancel, { passive: true });
+    window.addEventListener("pointerdown", cancel, { passive: true });
+    window.addEventListener("keydown", cancel);
+
+    const peek = () => {
+      if (cancelled || window.scrollY > 2) return;
+      let start = 0;
+      const frame = (now: number) => {
+        if (cancelled) return;
+        if (!start) start = now;
+        const t = Math.min((now - start) / PEEK_MS, 1);
+        // full sine wave: starts, bottoms out, and ends with zero velocity
+        const y = (PEEK_PX * (1 - Math.cos(2 * Math.PI * t))) / 2;
+        lenis.scrollTo(y, { immediate: true });
+        if (t < 1) {
+          raf = requestAnimationFrame(frame);
+        } else {
+          timer = window.setTimeout(peek, REST_MS);
+        }
+      };
+      raf = requestAnimationFrame(frame);
+    };
+
+    timer = window.setTimeout(peek, REST_MS);
+
+    return () => {
+      cancel();
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+      window.removeEventListener("pointerdown", cancel);
+      window.removeEventListener("keydown", cancel);
+    };
+  }, [entered]);
+
   const fade = useCallback((to: number, onDone?: () => void) => {
     const a = audioRef.current;
     if (!a) return;
